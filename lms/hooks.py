@@ -5,6 +5,22 @@ app_description = "lms"
 app_email = "kumarpraveen97917@gmail.com"
 app_license = "mit"
 
+
+doc_events = {
+    "Enrollment": {
+        "after_insert": "lms.lms.doctype.enrollment.enrollment.send_enrollment_email"
+    }
+}
+
+scheduler_events = {
+    "cron": {
+        "0 8 * * 1": [
+            "lms.lms.scheduled_tasks.send_weekly_assessment_reminders"
+        ]
+
+    }
+}
+
 # Apps
 # ------------------
 

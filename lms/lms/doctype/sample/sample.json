@@ -1,0 +1,120 @@
+{
+ "actions": [],
+ "allow_guest_to_view": 1,
+ "allow_rename": 1,
+ "creation": "2025-08-07 11:17:05.666703",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "student",
+  "course",
+  "assessment",
+  "question",
+  "option_1",
+  "option_2",
+  "choose_answer",
+  "result",
+  "correct_answer",
+  "marks",
+  "status"
+ ],
+ "fields": [
+  {
+   "fieldname": "assessment",
+   "fieldtype": "Link",
+   "label": "Assessment",
+   "options": "Assessment"
+  },
+  {
+   "allow_in_quick_entry": 1,
+   "fetch_from": "assessment.question",
+   "fieldname": "question",
+   "fieldtype": "Data",
+   "label": "Question"
+  },
+  {
+   "allow_in_quick_entry": 1,
+   "fetch_from": "assessment.option_1",
+   "fieldname": "option_1",
+   "fieldtype": "Data",
+   "label": "Option 1"
+  },
+  {
+   "allow_in_quick_entry": 1,
+   "fetch_from": "assessment.option_2",
+   "fieldname": "option_2",
+   "fieldtype": "Data",
+   "label": "Option 2"
+  },
+  {
+   "fieldname": "choose_answer",
+   "fieldtype": "Select",
+   "label": "Choose answer",
+   "options": "option_1\noption_2"
+  },
+  {
+   "fieldname": "student",
+   "fieldtype": "Link",
+   "label": "Student",
+   "options": "Student"
+  },
+  {
+   "fieldname": "result",
+   "fieldtype": "Select",
+   "label": "Result",
+   "options": "Correct\nIncorrect"
+  },
+  {
+   "fetch_from": "assessment.correct_answer",
+   "fieldname": "correct_answer",
+   "fieldtype": "Data",
+   "label": "Correct Answer",
+   "options": "option_1\noption_2",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "marks",
+   "fieldtype": "Int",
+   "label": "Marks"
+  },
+  {
+   "fieldname": "course",
+   "fieldtype": "Link",
+   "label": "Course",
+   "options": "Course"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Completed\nPending"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-08-12 11:58:02.028379",
+ "modified_by": "Administrator",
+ "module": "lms",
+ "name": "Sample",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
